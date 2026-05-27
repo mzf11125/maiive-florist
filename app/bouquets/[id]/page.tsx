@@ -4,11 +4,10 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
-import { Star, Heart, ArrowLeft, Truck, RefreshCw, Share2 } from 'lucide-react'
+import { Star, Heart, ArrowLeft } from 'lucide-react'
 
 const bouquets = [
   {
@@ -165,7 +164,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       <Header />
       <main className="min-h-screen bg-background">
         {/* Breadcrumb */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6 border-b border-border">
+        <div className="px-4 sm:px-6 lg:px-8 py-6">
           <div className="max-w-7xl mx-auto">
             <Link href="/bouquets" className="flex items-center gap-2 text-sm text-muted-foreground font-body hover:text-foreground elegant-transition w-fit">
               <ArrowLeft className="w-4 h-4" />
@@ -175,12 +174,12 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         </div>
 
         {/* Product Section */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16">
+        <section className="px-4 sm:px-6 lg:px-8 pb-16">
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Image */}
             <div>
               <div
-                className="h-96 rounded-sm elegant-transition"
+                className="h-96 rounded-2xl elegant-transition shadow-md"
                 style={{ backgroundImage: bouquet.color }}
               />
             </div>
@@ -189,9 +188,9 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <div className="flex flex-col justify-between">
               <div>
                 <div className="mb-6">
-                  <p className="text-sm font-body tracking-widest text-muted-foreground uppercase mb-3">
+                  <span className="px-3 py-1 rounded-full bg-secondary text-sm font-body tracking-widest text-muted-foreground uppercase mb-4 inline-block">
                     {bouquet.category}
-                  </p>
+                  </span>
                   <h1 className="text-5xl font-serif font-semibold text-foreground mb-4">
                     {bouquet.name}
                   </h1>
@@ -230,7 +229,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                       {bouquet.flowers.map((flower) => (
                         <span
                           key={flower}
-                          className="px-3 py-1 bg-secondary text-foreground text-sm font-body rounded-sm"
+                          className="px-4 py-2 rounded-full bg-secondary text-foreground text-sm font-body"
                         >
                           {flower}
                         </span>
@@ -256,7 +255,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
               {/* Pricing & CTA */}
               <div>
-                <div className="mb-8 pb-8 border-t border-border pt-8">
+                <div className="mb-8 pb-8 border-t border-border/50 pt-8">
                   <div className="text-4xl font-serif font-semibold text-foreground mb-6">
                     ${bouquet.price}
                   </div>
@@ -267,10 +266,10 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                       <span className="text-sm font-body text-muted-foreground uppercase tracking-widest">
                         Quantity
                       </span>
-                      <div className="flex items-center border border-border rounded-sm">
+                      <div className="flex items-center border border-border/50 rounded-full overflow-hidden">
                         <button
                           onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                          className="px-3 py-2 text-foreground hover:bg-secondary elegant-transition"
+                          className="px-4 py-2 text-foreground hover:bg-secondary elegant-transition"
                         >
                           −
                         </button>
@@ -278,12 +277,12 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                           type="number"
                           value={quantity}
                           onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                          className="w-12 text-center border-l border-r border-border bg-background text-foreground outline-none"
+                          className="w-14 text-center border-l border-r border-border/50 bg-background text-foreground outline-none"
                           min="1"
                         />
                         <button
                           onClick={() => setQuantity(quantity + 1)}
-                          className="px-3 py-2 text-foreground hover:bg-secondary elegant-transition"
+                          className="px-4 py-2 text-foreground hover:bg-secondary elegant-transition"
                         >
                           +
                         </button>
@@ -294,7 +293,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     <div className="flex gap-4">
                       <Button
                         onClick={handleAddToCart}
-                        className="flex-1 px-8 py-6 text-base font-body bg-primary text-primary-foreground hover:bg-primary/90 elegant-transition rounded-sm"
+                        className="flex-1 px-8 py-6 text-base font-body"
                       >
                         Add to Cart
                       </Button>
@@ -302,7 +301,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                         variant="outline"
                         size="icon"
                         onClick={() => setIsWishlisted(!isWishlisted)}
-                        className="px-6 border-foreground text-foreground hover:bg-secondary elegant-transition rounded-sm"
+                        className="px-6"
                       >
                         <Heart
                           className={`w-5 h-5 ${
@@ -316,9 +315,9 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
                 {/* Delivery Info */}
                 <div className="space-y-3 text-sm font-body text-muted-foreground">
-                  <p>✓ Free shipping on orders over $50</p>
-                  <p>✓ Same-day delivery available</p>
-                  <p>✓ 100% fresh guarantee</p>
+                  <p>Free shipping on orders over $50</p>
+                  <p>Same-day delivery available</p>
+                  <p>100% fresh guarantee</p>
                 </div>
               </div>
             </div>
@@ -327,7 +326,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
         {/* Related Products */}
         {relatedBouquets.length > 0 && (
-          <section className="px-4 sm:px-6 lg:px-8 py-16 border-t border-border">
+          <section className="px-4 sm:px-6 lg:px-8 py-16 border-t border-border/50">
             <div className="max-w-7xl mx-auto">
               <h2 className="text-4xl font-serif font-semibold text-foreground mb-12">
                 Similar Arrangements
@@ -335,7 +334,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {relatedBouquets.map((related) => (
                   <Link key={related.id} href={`/bouquets/${related.id}`}>
-                    <Card className="group cursor-pointer h-full border-border elegant-transition hover:border-foreground/20 overflow-hidden">
+                    <Card className="group cursor-pointer h-full border-border/50 elegant-transition hover:shadow-lg overflow-hidden">
                       <div
                         className="h-64 bg-gradient-to-br elegant-transition group-hover:scale-105"
                         style={{ backgroundImage: related.color }}
@@ -351,8 +350,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                           <span className="text-lg font-serif font-semibold text-foreground">
                             ${related.price}
                           </span>
-                          <span className="text-primary font-body text-sm font-medium">
-                            View →
+                          <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-body text-xs font-medium elegant-transition group-hover:bg-primary group-hover:text-primary-foreground">
+                            View
                           </span>
                         </div>
                       </div>

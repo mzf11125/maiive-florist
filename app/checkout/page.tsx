@@ -64,13 +64,6 @@ export default function CheckoutPage() {
     }))
   }
 
-  const handleSelectChange = (name: string, value: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
   const handlePlaceOrder = () => {
     if (
       !formData.firstName ||
@@ -102,7 +95,9 @@ export default function CheckoutPage() {
         <Header />
         <main className="min-h-screen bg-background flex items-center justify-center px-4">
           <div className="max-w-md text-center py-20">
-            <CheckCircle2 className="w-20 h-20 text-primary mx-auto mb-6" />
+            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+              <CheckCircle2 className="w-10 h-10 text-primary" />
+            </div>
             <h1 className="text-4xl font-serif font-semibold text-foreground mb-4">
               Order Confirmed
             </h1>
@@ -114,12 +109,12 @@ export default function CheckoutPage() {
             </p>
             <div className="space-y-3">
               <Link href="/bouquets">
-                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 elegant-transition">
+                <Button className="w-full">
                   Continue Shopping
                 </Button>
               </Link>
               <Link href="/">
-                <Button variant="outline" className="w-full border-foreground text-foreground hover:bg-secondary">
+                <Button variant="outline" className="w-full">
                   Back to Home
                 </Button>
               </Link>
@@ -136,7 +131,7 @@ export default function CheckoutPage() {
       <Header />
       <main className="min-h-screen bg-background">
         {/* Page Header */}
-        <div className="px-4 sm:px-6 lg:px-8 py-16 border-b border-border">
+        <div className="px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-7xl mx-auto">
             <Link href="/cart" className="flex items-center gap-2 text-sm text-muted-foreground font-body hover:text-foreground elegant-transition mb-6 w-fit">
               <ArrowLeft className="w-4 h-4" />
@@ -149,12 +144,12 @@ export default function CheckoutPage() {
         </div>
 
         {/* Checkout Content */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16">
+        <section className="px-4 sm:px-6 lg:px-8 pb-24">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Form Section */}
             <div className="lg:col-span-2 space-y-8">
               {/* Shipping Information */}
-              <Card className="p-8 border-border">
+              <Card className="p-8 border-border/50">
                 <h2 className="text-2xl font-serif font-semibold text-foreground mb-6">
                   Shipping Address
                 </h2>
@@ -166,7 +161,7 @@ export default function CheckoutPage() {
                       value={formData.firstName}
                       onChange={handleInputChange}
                       placeholder="John"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field>
@@ -176,7 +171,7 @@ export default function CheckoutPage() {
                       value={formData.lastName}
                       onChange={handleInputChange}
                       placeholder="Doe"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field className="md:col-span-2">
@@ -187,7 +182,7 @@ export default function CheckoutPage() {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="john@example.com"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field className="md:col-span-2">
@@ -197,7 +192,7 @@ export default function CheckoutPage() {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="(555) 123-4567"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field className="md:col-span-2">
@@ -207,7 +202,7 @@ export default function CheckoutPage() {
                       value={formData.address}
                       onChange={handleInputChange}
                       placeholder="123 Main St"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field>
@@ -217,7 +212,7 @@ export default function CheckoutPage() {
                       value={formData.city}
                       onChange={handleInputChange}
                       placeholder="San Francisco"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field>
@@ -227,7 +222,7 @@ export default function CheckoutPage() {
                       value={formData.state}
                       onChange={handleInputChange}
                       placeholder="CA"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                   <Field>
@@ -237,19 +232,19 @@ export default function CheckoutPage() {
                       value={formData.zip}
                       onChange={handleInputChange}
                       placeholder="94102"
-                      className="bg-secondary border-border text-foreground"
+                      className="bg-secondary border-border/50"
                     />
                   </Field>
                 </div>
               </Card>
 
               {/* Payment Information */}
-              <Card className="p-8 border-border">
+              <Card className="p-8 border-border/50">
                 <h2 className="text-2xl font-serif font-semibold text-foreground mb-6">
                   Payment Method
                 </h2>
                 <div className="space-y-4">
-                  <label className="flex items-center p-4 border border-border rounded-sm cursor-pointer elegant-transition hover:bg-secondary" htmlFor="card">
+                  <label className="flex items-center p-4 border border-border/50 rounded-xl cursor-pointer elegant-transition hover:bg-secondary" htmlFor="card">
                     <input
                       id="card"
                       type="radio"
@@ -261,7 +256,7 @@ export default function CheckoutPage() {
                     />
                     <span className="ml-3 font-body text-foreground">Credit Card</span>
                   </label>
-                  <label className="flex items-center p-4 border border-border rounded-sm cursor-pointer elegant-transition hover:bg-secondary" htmlFor="paypal">
+                  <label className="flex items-center p-4 border border-border/50 rounded-xl cursor-pointer elegant-transition hover:bg-secondary" htmlFor="paypal">
                     <input
                       id="paypal"
                       type="radio"
@@ -284,7 +279,7 @@ export default function CheckoutPage() {
                         value={formData.cardName}
                         onChange={handleInputChange}
                         placeholder="John Doe"
-                        className="bg-secondary border-border text-foreground"
+                        className="bg-secondary border-border/50"
                       />
                     </Field>
                     <Field>
@@ -294,7 +289,7 @@ export default function CheckoutPage() {
                         value={formData.cardNumber}
                         onChange={handleInputChange}
                         placeholder="1234 5678 9012 3456"
-                        className="bg-secondary border-border text-foreground"
+                        className="bg-secondary border-border/50"
                       />
                     </Field>
                     <div className="grid grid-cols-2 gap-4">
@@ -305,7 +300,7 @@ export default function CheckoutPage() {
                           value={formData.expiry}
                           onChange={handleInputChange}
                           placeholder="MM/YY"
-                          className="bg-secondary border-border text-foreground"
+                          className="bg-secondary border-border/50"
                         />
                       </Field>
                       <Field>
@@ -315,7 +310,7 @@ export default function CheckoutPage() {
                           value={formData.cvc}
                           onChange={handleInputChange}
                           placeholder="123"
-                          className="bg-secondary border-border text-foreground"
+                          className="bg-secondary border-border/50"
                         />
                       </Field>
                     </div>
@@ -326,12 +321,12 @@ export default function CheckoutPage() {
 
             {/* Order Summary */}
             <div>
-              <Card className="p-8 border-border sticky top-24">
+              <Card className="p-8 border-border/50 sticky top-24">
                 <h2 className="text-2xl font-serif font-semibold text-foreground mb-8">
                   Order Summary
                 </h2>
 
-                <div className="space-y-4 mb-8 pb-8 border-b border-border">
+                <div className="space-y-4 mb-8 pb-8 border-b border-border/50">
                   {cartItems.map((item) => (
                     <div key={item.id} className="flex justify-between font-body text-muted-foreground">
                       <span>{item.name} x {item.quantity}</span>
@@ -340,7 +335,7 @@ export default function CheckoutPage() {
                   ))}
                 </div>
 
-                <div className="space-y-4 mb-8 pb-8 border-b border-border">
+                <div className="space-y-4 mb-8 pb-8 border-b border-border/50">
                   <div className="flex justify-between font-body text-muted-foreground">
                     <span>Subtotal</span>
                     <span>${subtotal.toFixed(2)}</span>
@@ -368,7 +363,7 @@ export default function CheckoutPage() {
 
                 <Button
                   onClick={handlePlaceOrder}
-                  className="w-full px-8 py-6 text-base font-body bg-primary text-primary-foreground hover:bg-primary/90 elegant-transition rounded-sm"
+                  className="w-full px-8 py-6 text-base font-body"
                 >
                   Place Order
                 </Button>

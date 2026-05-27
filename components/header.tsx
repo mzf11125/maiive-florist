@@ -15,7 +15,7 @@ export default function Header() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
@@ -23,9 +23,9 @@ export default function Header() {
             <div className="text-2xl font-serif font-semibold text-foreground tracking-tight">
               maiive
             </div>
-            <div className="text-xs font-body tracking-widest text-muted-foreground uppercase">
+            <span className="px-3 py-1 rounded-full bg-secondary text-xs font-body tracking-widest text-muted-foreground uppercase">
               florist
-            </div>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}

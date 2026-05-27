@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Truck, ShieldCheck, Users } from 'lucide-react'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 
@@ -44,28 +44,28 @@ export default function Home() {
       <Header />
       <main className="min-h-screen bg-background">
         {/* Hero Section */}
-        <section className="relative px-4 sm:px-6 lg:px-8 pt-32 pb-24 text-center border-b border-border">
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-8 inline-block">
-              <p className="text-sm font-body tracking-widest text-muted-foreground uppercase">
+        <section className="relative px-4 sm:px-6 lg:px-8 pt-36 pb-28">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="mb-8">
+              <span className="px-4 py-2 rounded-full bg-secondary text-sm font-body tracking-widest text-muted-foreground uppercase">
                 Luxury Flower Arrangements
-              </p>
+              </span>
             </div>
             <h1 className="text-6xl sm:text-7xl lg:text-8xl font-serif font-semibold text-foreground mb-8 text-balance leading-tight">
               Handcrafted Beauty
             </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground font-body mb-12 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted-foreground font-body mb-12 leading-relaxed">
               Discover exquisite bouquets crafted with precision and passion. Each arrangement tells a story of elegance and sophistication.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/bouquets">
-                <Button className="px-8 py-6 text-base font-body bg-primary text-primary-foreground hover:bg-primary/90 elegant-transition rounded-sm">
+                <Button className="px-8 py-6 text-base font-body">
                   Explore Collections
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/about">
-                <Button variant="outline" className="px-8 py-6 text-base font-body border-foreground text-foreground hover:bg-secondary rounded-sm">
+                <Button variant="outline" className="px-8 py-6 text-base font-body">
                   Our Story
                 </Button>
               </Link>
@@ -74,7 +74,7 @@ export default function Home() {
         </section>
 
         {/* Featured Collections */}
-        <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-border">
+        <section className="py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-5xl sm:text-6xl font-serif font-semibold text-foreground mb-4">
@@ -88,7 +88,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {featuredBouquets.map((bouquet) => (
                 <Link key={bouquet.id} href={`/bouquets/${bouquet.id}`}>
-                  <Card className="group cursor-pointer h-full border-border elegant-transition hover:border-foreground/20 overflow-hidden">
+                  <Card className="group cursor-pointer h-full border-border/50 elegant-transition hover:shadow-lg overflow-hidden">
                     <div
                       className="h-64 bg-gradient-to-br elegant-transition group-hover:scale-105"
                       style={{ backgroundImage: bouquet.image }}
@@ -104,8 +104,8 @@ export default function Home() {
                         <span className="text-lg font-serif font-semibold text-foreground">
                           ${bouquet.price}
                         </span>
-                        <span className="text-primary font-body text-sm font-medium">
-                          View →
+                        <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-body text-xs font-medium elegant-transition group-hover:bg-primary group-hover:text-primary-foreground">
+                          View
                         </span>
                       </div>
                     </div>
@@ -117,40 +117,43 @@ export default function Home() {
         </section>
 
         {/* Trust Section */}
-        <section className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+        <section className="py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              <div className="text-center">
-                <div className="text-4xl font-serif font-semibold text-primary mb-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="p-10 border-border/50 text-center">
+                <Users className="w-8 h-8 text-primary mx-auto mb-4" />
+                <div className="text-4xl font-serif font-semibold text-foreground mb-3">
                   1000+
                 </div>
-                <p className="text-foreground font-body">
+                <p className="text-muted-foreground font-body">
                   Happy Customers
                 </p>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-serif font-semibold text-primary mb-3">
+              </Card>
+              <Card className="p-10 border-border/50 text-center">
+                <Truck className="w-8 h-8 text-primary mx-auto mb-4" />
+                <div className="text-4xl font-serif font-semibold text-foreground mb-3">
                   24h
                 </div>
-                <p className="text-foreground font-body">
+                <p className="text-muted-foreground font-body">
                   Same Day Delivery
                 </p>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-serif font-semibold text-primary mb-3">
+              </Card>
+              <Card className="p-10 border-border/50 text-center">
+                <ShieldCheck className="w-8 h-8 text-primary mx-auto mb-4" />
+                <div className="text-4xl font-serif font-semibold text-foreground mb-3">
                   100%
                 </div>
-                <p className="text-foreground font-body">
+                <p className="text-muted-foreground font-body">
                   Fresh Guarantee
                 </p>
-              </div>
+              </Card>
             </div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
-          <div className="max-w-3xl mx-auto text-center">
+        <section className="py-24 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-5xl sm:text-6xl font-serif font-semibold text-foreground mb-6">
               Ready to Send Beauty?
             </h2>
@@ -158,7 +161,7 @@ export default function Home() {
               Create the perfect gift for someone special. Browse our exclusive collections today.
             </p>
             <Link href="/bouquets">
-              <Button className="px-10 py-6 text-base font-body bg-primary text-primary-foreground hover:bg-primary/90 elegant-transition rounded-sm">
+              <Button className="px-10 py-6 text-base font-body">
                 Start Shopping
               </Button>
             </Link>

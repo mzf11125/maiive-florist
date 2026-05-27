@@ -104,33 +104,33 @@ export default function BouquetsPage() {
       <Header />
       <main className="min-h-screen bg-background">
         {/* Hero Section */}
-        <section className="px-4 sm:px-6 lg:px-8 py-20 border-b border-border text-center">
-          <h1 className="text-6xl sm:text-7xl font-serif font-semibold text-foreground mb-4">
+        <section className="px-4 sm:px-6 lg:px-8 py-20 text-center">
+          <span className="px-4 py-2 rounded-full bg-secondary text-sm font-body tracking-widest text-muted-foreground uppercase mb-6 inline-block">
             Our Collections
+          </span>
+          <h1 className="text-6xl sm:text-7xl font-serif font-semibold text-foreground mb-4">
+            Browse Bouquets
           </h1>
-          <p className="text-lg text-muted-foreground font-body max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground font-body max-w-xl mx-auto">
             Discover our carefully curated selection of premium flower arrangements
           </p>
         </section>
 
         {/* Filters Section */}
-        <section className="px-4 sm:px-6 lg:px-8 py-12 border-b border-border">
+        <section className="px-4 sm:px-6 lg:px-8 pb-12">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              {/* Search */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input
                   placeholder="Search bouquets..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 bg-secondary text-foreground border-border"
+                  className="pl-10 bg-secondary border-border/50"
                 />
               </div>
-
-              {/* Category Filter */}
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="bg-secondary text-foreground border-border">
+                <SelectTrigger className="bg-secondary border-border/50 rounded-xl">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -141,10 +141,8 @@ export default function BouquetsPage() {
                   ))}
                 </SelectContent>
               </Select>
-
-              {/* Sort */}
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="bg-secondary text-foreground border-border">
+                <SelectTrigger className="bg-secondary border-border/50 rounded-xl">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -155,7 +153,6 @@ export default function BouquetsPage() {
               </Select>
             </div>
 
-            {/* Results Count */}
             <p className="text-sm text-muted-foreground font-body">
               Showing {filtered.length} of {bouquets.length} bouquets
             </p>
@@ -163,13 +160,13 @@ export default function BouquetsPage() {
         </section>
 
         {/* Gallery Grid */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16">
+        <section className="px-4 sm:px-6 lg:px-8 pb-24">
           <div className="max-w-7xl mx-auto">
             {filtered.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filtered.map((bouquet) => (
                   <Link key={bouquet.id} href={`/bouquets/${bouquet.id}`}>
-                    <Card className="group cursor-pointer h-full border-border elegant-transition hover:border-foreground/20 overflow-hidden">
+                    <Card className="group cursor-pointer h-full border-border/50 elegant-transition hover:shadow-lg overflow-hidden">
                       <div
                         className="h-64 bg-gradient-to-br elegant-transition group-hover:scale-105"
                         style={{ backgroundImage: bouquet.color }}
@@ -185,8 +182,8 @@ export default function BouquetsPage() {
                           <span className="text-lg font-serif font-semibold text-foreground">
                             ${bouquet.price}
                           </span>
-                          <span className="text-primary font-body text-sm font-medium">
-                            View →
+                          <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-body text-xs font-medium elegant-transition group-hover:bg-primary group-hover:text-primary-foreground">
+                            View
                           </span>
                         </div>
                       </div>
