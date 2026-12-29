@@ -5,7 +5,7 @@ export const displayNames: Record<string, string> = {
   'birthday-mauve': 'Satin mauve, pita pink lebar',
   'birthday-pink': 'Satin mauve, kertas pink',
   'birthday-merah': 'Satin merah, bunga kecil krem',
-  'boneka-cokelat': 'Boneka beruang dan camilan',
+  'boneka-cokelat': 'Boneka beruang dan cokelat',
   'boneka-custom': 'Boneka custom, mawar hitam',
   'boneka-hijau': 'Boneka beruang, mawar hijau',
   'bouquet-maroon': 'Satin maroon, kertas hitam',
