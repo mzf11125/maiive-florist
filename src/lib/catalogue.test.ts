@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { content } from '../content'
+import { en } from '../i18n/en'
+import { id } from '../i18n/id'
 import { products } from '../data/products'
 import { catalogSearch, filterProducts, FILTER_IDS, readCatalogState, sortProductsByPrice } from './catalogue'
 
@@ -29,7 +30,8 @@ describe('catalogue data', () => {
       else if (Array.isArray(value)) value.forEach(collect)
       else if (value && typeof value === 'object') Object.values(value).forEach(collect)
     }
-    collect(content)
+    collect(en)
+    collect(id)
     collect(products.map((p) => p.display))
     for (const text of strings) {
       expect(text).not.toMatch(/[-–—;]/)

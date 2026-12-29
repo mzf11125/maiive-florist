@@ -1,4 +1,3 @@
-import { content } from '../content'
 import type { Product } from '../data/products'
 
 export const WHATSAPP_NUMBER = '6281284294145'
@@ -6,7 +5,31 @@ export const CATALOGUE_URL = `https://wa.me/c/${WHATSAPP_NUMBER}`
 export const INSTAGRAM_URL = 'https://www.instagram.com/maiive.florist'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 
+// Her message format. It stays Indonesian on every page language.
+const o = {
+  greeting: 'Halo Maiivé Florist, saya mau pesan:',
+  header: 'Format order',
+  customer: 'cust',
+  address: 'Alamat',
+  pickup: 'ambil sendiri',
+  date: 'Pengambilan tgl',
+  bucket: 'Bucket',
+  color: 'Warna',
+  stems: 'Jumlah tangkai',
+  glitter: 'gliter/non glitter',
+  accessories: 'aksesoris',
+  ribbon: 'Teks pita',
+  note: 'Catatan',
+}
+
+const MONTHS = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+]
+
 export type OrderInput = {
+  /** First line that tells her which language to answer in. Empty on the Indonesian page. */
+  prefix?: string
   name: string
   date: string
   method: 'pickup' | 'delivery'
@@ -20,8 +43,8 @@ export type OrderInput = {
   note?: string
 }
 
-export function formatPrice(price: number): string {
-  return `Rp${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`
+export function formatPrice(price: number, separator = '.'): string {
+  return `Rp${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, separator)}`
 }
 
 function jakartaParts(date: Date, timeZone = 'Asia/Jakarta'): { y: number; m: number; d: number } {
@@ -46,20 +69,19 @@ export function minOrderDate(now: Date = new Date(), timeZone = 'Asia/Jakarta'):
   return isoFromParts(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate())
 }
 
-export function formatOrderDate(iso: string): string {
+export function formatOrderDate(iso: string, months: readonly string[] = MONTHS): string {
   const [y, m, d] = iso.split('-').map(Number)
   if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) return iso
-  return `${d} ${content.months[m - 1]} ${y}`
+  return `${d} ${months[m - 1]} ${y}`
 }
 
 function clean(value: string | undefined): string {
   return (value ?? '').trim()
 }
 
-const o = content.order
-
 export function buildOrderMessage(input: OrderInput): string {
   const lines = [
+    ...(input.prefix ? [input.prefix] : []),
     o.greeting,
     o.header,
     `${o.customer} : ${clean(input.name)}`,
@@ -88,8 +110,12 @@ export function buildOrderMessage(input: OrderInput): string {
   return lines.join('\n')
 }
 
-export function quickOrderMessage(product?: Product | null): string {
-  const lines: string[] = [o.greeting, o.header]
+export function consultationMessage(prefix = ''): string {
+  return [prefix, 'Halo Maiivé Florist, saya mau konsultasi buket dulu.'].filter(Boolean).join('\n')
+}
+
+export function quickOrderMessage(product?: Product | null, prefix = ''): string {
+  const lines: string[] = [...(prefix ? [prefix] : []), o.greeting, o.header]
   if (product) {
     lines.push(`${o.bucket} : ${product.catalogName} (${product.display}), ${formatPrice(product.price)}`)
   }

@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { content } from '../content'
 
 const EDGE = '#C39A54'
 const CX = 230
@@ -74,8 +73,10 @@ const sprigs = Array.from({ length: 9 }, (_, s) => {
   return { x: x.toFixed(1), y: y.toFixed(1), buds }
 })
 
-export function Wrap({ photo, alt, ribbonText = '' }: { photo: string; alt: string; ribbonText?: string }) {
-  const bandText = ribbonText.trim() || content.hero.ribbonDefault
+type WrapProps = { photo: string; alt: string; sampleText: string; ribbonText?: string }
+
+export function Wrap({ photo, alt, sampleText, ribbonText = '' }: WrapProps) {
+  const bandText = ribbonText.trim() || sampleText
   const baseSize = bandText.length > 16 ? 22 : bandText.length > 11 ? 25 : 28
   const [scale, setScale] = useState(1)
   const textRef = useRef<SVGTextElement>(null)
