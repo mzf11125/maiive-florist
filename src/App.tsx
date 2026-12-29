@@ -18,6 +18,8 @@ export function App() {
   const [dialogOpen, setDialogOpen] = useState(false)
 
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const filtersRef = useRef<HTMLDivElement>(null)
+  const [moreFilters, setMoreFilters] = useState(false)
   const triggerRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -35,6 +37,21 @@ export function App() {
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  // Fade the right edge of the filter row while more chips are off screen.
+  useEffect(() => {
+    const row = filtersRef.current
+    if (!row) return
+    const update = () => setMoreFilters(row.scrollLeft + row.clientWidth < row.scrollWidth - 2)
+    update()
+    row.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    document.fonts?.ready.then(update)
+    return () => {
+      row.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
 
   function openOrder(product: Product | null, trigger: HTMLElement) {
@@ -111,7 +128,7 @@ export function App() {
             <h2 id="buket-heading">{content.bouquets.heading}</h2>
             <p className="intro">{content.bouquets.intro}</p>
             <div className="controls">
-              <div className="filters" role="group" aria-label={content.bouquets.filtersAria}>
+              <div ref={filtersRef} className={moreFilters ? 'filters more-right' : 'filters'} role="group" aria-label={content.bouquets.filtersAria}>
                 {FILTER_IDS.map((id) => (
                   <button
                     key={id}
@@ -119,6 +136,7 @@ export function App() {
                     className={filter === id ? 'filter active' : 'filter'}
                     aria-pressed={filter === id}
                     onClick={() => setFilter(id)}
+                    onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })}
                   >
                     {content.bouquets.filters[id]}
                   </button>

@@ -132,7 +132,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .button.primary { --fill: var(--red); --line: var(--red); --second: rgba(226, 192, 126, 0.75); color: var(--ivory); }
 .button.primary:hover { --fill: var(--red-dark); --line: var(--red-dark); }
 .button.primary:focus-visible { outline-color: var(--ink); }
-.button.small { min-height: 38px; padding: 6px 14px; font-size: 0.85rem; }
+/* 44px to touch, drawn 38px tall. */
+.button.small { min-height: 44px; padding: 6px 14px; font-size: 0.85rem; }
+.button.small::before { inset: 3px 0; }
+.button.small::after { inset: 6px 3px; }
 .button.full { width: 100%; }
 
 .link {
@@ -154,8 +157,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-bottom: 1px solid rgba(195, 154, 84, 0.55);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
+.header .logo { display: inline-flex; align-items: center; min-height: 44px; }
 .nav { display: flex; align-items: center; gap: 22px; }
-.nav > a:not(.button) { font-size: 0.92rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 10px 0; }
+.nav > a:not(.button) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 0.92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .nav > a:not(.button):hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
 
 .hero { background: var(--blush); }
@@ -223,7 +227,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin: 24px 0 28px;
 }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter { flex: none; min-height: 40px; padding: 8px 16px; font-size: 0.875rem; font-weight: 400; --line: rgba(150, 84, 60, 0.45); --second: transparent; }
+.filter { flex: none; min-height: 44px; padding: 8px 16px; font-size: 0.875rem; font-weight: 400; --line: rgba(150, 84, 60, 0.45); --second: transparent; }
 .filter:hover { --line: var(--rust); }
 .filter.active { --fill: var(--rust); --line: var(--rust); --second: rgba(251, 246, 241, 0.6); color: var(--ivory); font-weight: 600; }
 .filter.active:focus-visible { outline-color: var(--ink); }
@@ -424,7 +428,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-art { margin-top: 14px; }
   .ribbon-input { margin: 20px auto 0; width: 100%; }
   .controls { margin-top: 18px; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin-inline: -16px; padding: 6px 16px; scrollbar-width: none; scroll-padding-inline: 16px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin-inline: -16px; padding: 6px 16px; scrollbar-width: none; scroll-padding-inline: 56px; }
+  .filters.more-right { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
   .sort { width: 100%; justify-content: flex-end; }
   .steps { grid-template-columns: 1fr; gap: 24px; }
   .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-content: start; }
