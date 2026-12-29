@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
-import { content } from '../content'
+import type { Content } from '../i18n/id'
+import { Price } from './Price'
 import type { Product } from '../data/products'
 import { buildOrderMessage, minOrderDate, quickOrderMessage, whatsappUrl } from '../lib/order'
-import { formatPrice } from '../lib/order'
+import { formatOrderDate } from '../lib/order'
 
 type OrderDialogProps = {
+  t: Content
   dialogRef: RefObject<HTMLDialogElement | null>
   product: Product | null
   ribbon: string
@@ -14,8 +16,8 @@ type OrderDialogProps = {
 
 type Errors = { name?: string; date?: string; address?: string }
 
-export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: OrderDialogProps) {
-  const f = content.form
+export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }: OrderDialogProps) {
+  const f = t.form
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
   const [method, setMethod] = useState<'pickup' | 'delivery'>('pickup')
@@ -34,10 +36,12 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
   const dateRef = useRef<HTMLInputElement>(null)
   const addressRef = useRef<HTMLTextAreaElement>(null)
 
-  const minDate = minOrderDate()
+  // Depends on today, so it is filled in after mount.
+  const [minDate, setMinDate] = useState('')
 
   useEffect(() => {
     if (openKey === 0) return
+    setMinDate(minOrderDate())
     setName('')
     setDate('')
     setMethod('pickup')
@@ -66,14 +70,14 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
   }
 
   function handleQuick() {
-    openWhatsApp(whatsappUrl(quickOrderMessage(product)))
+    openWhatsApp(whatsappUrl(quickOrderMessage(product, t.messagePrefix)))
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const next: Errors = {}
     if (!name.trim()) next.name = f.errors.name
-    if (!date || date < minDate) next.date = f.errors.date
+    if (!date || date < minOrderDate()) next.date = f.errors.date
     if (method === 'delivery' && !address.trim()) next.address = f.errors.address
     setErrors(next)
     setBlockedUrl(null)
@@ -97,6 +101,7 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
       method,
       address: method === 'delivery' ? address : '',
       product,
+      prefix: t.messagePrefix,
       color,
       stems,
       glitter,
@@ -123,9 +128,11 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
 
       {product && (
         <p className="dialog-product">
-          {product.display} <span className="price">{formatPrice(product.price)}</span>
+          {t.names[product.id]} <Price price={product.price} t={t} />
         </p>
       )}
+
+      {product?.cat.includes('uang') && <p className="note">{t.bouquets.cashNote}</p>}
 
       <form onSubmit={handleSubmit} noValidate>
         <div className="field">
@@ -160,6 +167,9 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
             aria-invalid={Boolean(errors.date)}
             aria-describedby={errors.date ? 'error-date hint-date' : 'hint-date'}
           />
+          {f.datePicked && date && (
+            <p className="hint">{f.datePicked} {formatOrderDate(date, t.months)}</p>
+          )}
           <p className="hint" id="hint-date">{f.dateNotice}</p>
           {errors.date && <p className="error" id="error-date" role="alert">{errors.date}</p>}
         </div>
@@ -218,8 +228,8 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
               <label htmlFor="order-glitter">{f.glitter}</label>
               <select id="order-glitter" value={glitter} onChange={(e) => setGlitter(e.target.value)}>
                 <option value="">{f.glitterNone}</option>
-                <option value={f.glitterYes}>{f.glitterYes}</option>
-                <option value={f.glitterNo}>{f.glitterNo}</option>
+                <option value="Glitter">{f.glitterYes}</option>
+                <option value="Non glitter">{f.glitterNo}</option>
               </select>
             </div>
             <div className="field">
@@ -243,6 +253,7 @@ export function OrderDialog({ dialogRef, product, ribbon, openKey, onClose }: Or
         <div className="dialog-actions">
           <button type="button" className="button full" onClick={handleQuick}>{f.quick}</button>
           <p className="privacy">{f.privacy}</p>
+          {f.messageNote && <p className="privacy">{f.messageNote}</p>}
           {blockedUrl && (
             <p className="error" role="alert">
               {f.blocked} <a href={blockedUrl} target="_blank" rel="noopener noreferrer">{f.blockedLink}</a>
