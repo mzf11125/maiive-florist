@@ -38,11 +38,11 @@ describe('languages', () => {
   })
 
   it('rounds the dollar estimate to whole dollars and keeps it off the Indonesian page', () => {
-    expect(IDR_PER_USD).toBe(18000)
-    expect(formatUsd(460000)).toBe('$26')
-    expect(formatUsd(265000)).toBe('$15')
-    expect(formatUsd(IDR_PER_USD * 10 + 8999)).toBe('$10')
-    expect(formatUsd(IDR_PER_USD * 10 + 9000)).toBe('$11')
+    expect(IDR_PER_USD).toBe(16000)
+    expect(formatUsd(460000)).toBe('$29')
+    expect(formatUsd(265000)).toBe('$17')
+    expect(formatUsd(IDR_PER_USD * 10.5 - 1)).toBe('$10')
+    expect(formatUsd(IDR_PER_USD * 10.5)).toBe('$11')
     expect(id.usdAbout).toBe('')
     expect(id.bouquets.usdNote).toBe('')
     const data = JSON.stringify(structuredData(en))

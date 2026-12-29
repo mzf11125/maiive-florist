@@ -51,7 +51,7 @@ export const en: Content = {
     orderButton: 'Order',
     cardAria: 'Order',
     filtersAria: 'Filter bouquets',
-    usdNote: 'Prices are in Indonesian Rupiah. US dollar amounts are estimates.',
+    usdNote: 'Prices are in Indonesian Rupiah. US dollar prices are approximate and include exchange and payment costs.',
     cashNote: 'For money bouquets, ask us on WhatsApp about the cash amount.',
     noScript: 'To order, send us a message on WhatsApp.',
   },
