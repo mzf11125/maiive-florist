@@ -1,0 +1,291 @@
+[
+ {
+  "id": "birthday-pink",
+  "name": "birthday gift",
+  "price": 460000,
+  "note": "All in",
+  "cat": [
+   "ulang-tahun"
+  ]
+ },
+ {
+  "id": "birthday-mauve",
+  "name": "birthday gift",
+  "price": 460000,
+  "note": "All in",
+  "cat": [
+   "ulang-tahun"
+  ]
+ },
+ {
+  "id": "birthday-jumbo",
+  "name": "Birthday gift",
+  "price": 660000,
+  "note": "buket jumbo satin glitter",
+  "cat": [
+   "ulang-tahun"
+  ]
+ },
+ {
+  "id": "birthday-merah",
+  "name": "Birthday Gift",
+  "price": 299000,
+  "note": "",
+  "cat": [
+   "ulang-tahun"
+  ]
+ },
+ {
+  "id": "graduation-pink",
+  "name": "graduation gift",
+  "price": 280000,
+  "note": "",
+  "cat": [
+   "wisuda"
+  ]
+ },
+ {
+  "id": "graduation-rose",
+  "name": "Graduation gift",
+  "price": 300000,
+  "note": "",
+  "cat": [
+   "wisuda"
+  ]
+ },
+ {
+  "id": "graduation-15",
+  "name": "Graduation",
+  "price": 300000,
+  "note": "15 tangkai satin",
+  "cat": [
+   "wisuda"
+  ]
+ },
+ {
+  "id": "graduation-buket",
+  "name": "Graduation buket",
+  "price": 250000,
+  "note": "",
+  "cat": [
+   "wisuda",
+   "uang"
+  ]
+ },
+ {
+  "id": "graduation-biru",
+  "name": "graduation buket satin",
+  "price": 195000,
+  "note": "",
+  "cat": [
+   "wisuda"
+  ]
+ },
+ {
+  "id": "engagement-ungu",
+  "name": "Engagement",
+  "price": 299000,
+  "note": "",
+  "cat": [
+   "engagement"
+  ]
+ },
+ {
+  "id": "uang-biru",
+  "name": "buket uang",
+  "price": 222000,
+  "note": "uang asli dan satin",
+  "cat": [
+   "uang"
+  ]
+ },
+ {
+  "id": "satin-uang-7",
+  "name": "buket satin & uang",
+  "price": 470000,
+  "note": "uang asli dan 7 tangkai satin",
+  "cat": [
+   "uang"
+  ]
+ },
+ {
+  "id": "uang",
+  "name": "buket uang",
+  "price": 150000,
+  "note": "",
+  "cat": [
+   "uang"
+  ]
+ },
+ {
+  "id": "satin-uang-10",
+  "name": "Buket Satin & Uang",
+  "price": 265000,
+  "note": "10 lembar uang asli",
+  "cat": [
+   "uang"
+  ]
+ },
+ {
+  "id": "uang-satin-pink",
+  "name": "Buket Uang + Satin",
+  "price": 250000,
+  "note": "",
+  "cat": [
+   "uang"
+  ]
+ },
+ {
+  "id": "uang-satin-mom",
+  "name": "Buket Uang + Satin",
+  "price": 505000,
+  "note": "",
+  "cat": [
+   "uang"
+  ]
+ },
+ {
+  "id": "boneka-hijau",
+  "name": "buket boneka",
+  "price": 299000,
+  "note": "",
+  "cat": [
+   "boneka"
+  ]
+ },
+ {
+  "id": "boneka-custom",
+  "name": "Buket Boneka custom",
+  "price": 299000,
+  "note": "harga belum termasuk boneka",
+  "cat": [
+   "boneka"
+  ]
+ },
+ {
+  "id": "boneka-cokelat",
+  "name": "Buket Custom Boneka",
+  "price": 250000,
+  "note": "",
+  "cat": [
+   "boneka"
+  ]
+ },
+ {
+  "id": "satin-merah",
+  "name": "buket satin for gift",
+  "price": 450000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "request-gift",
+  "name": "request gift",
+  "price": 788000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "gift-merah",
+  "name": "gift",
+  "price": 250000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "premium-390",
+  "name": "premium gift",
+  "price": 390000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "premium-225",
+  "name": "premium gift",
+  "price": 225000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "gift-pink",
+  "name": "gift buket",
+  "price": 215000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "gift-putih",
+  "name": "gift buket",
+  "price": 175000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "gift-merah-5",
+  "name": "gift buket",
+  "price": 140000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "gift-biru",
+  "name": "bouquet gift",
+  "price": 175000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "hadiah-hitam",
+  "name": "buket Hadiah",
+  "price": 200000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "bouquet-maroon",
+  "name": "Bouquet for Gift",
+  "price": 250000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "soft-pink",
+  "name": "buket satin soft pink",
+  "price": 230000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ },
+ {
+  "id": "gift-bunga-satin",
+  "name": "Gift bunga satin",
+  "price": 160000,
+  "note": "",
+  "cat": [
+   "hadiah"
+  ]
+ }
+]
