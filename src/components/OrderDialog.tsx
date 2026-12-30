@@ -5,7 +5,18 @@ import type { Product } from '../data/products'
 import { buildOrderMessage, minOrderDate, quickOrderMessage, whatsappUrl } from '../lib/order'
 import { formatOrderDate } from '../lib/order'
 
+export type DesignerOrderPayload = {
+  title: string
+  summary: string
+  price?: number
+  priceLabel: string
+  priceNote: string
+  buildMessage: (fields: { name: string; date: string; method: 'pickup' | 'delivery'; address: string }) => string
+}
+
 type OrderDialogProps = {
+  designer?: DesignerOrderPayload | null
+  onCustomize?: (productId: string) => void
   t: Content
   dialogRef: RefObject<HTMLDialogElement | null>
   product: Product | null
@@ -16,7 +27,7 @@ type OrderDialogProps = {
 
 type Errors = { name?: string; date?: string; address?: string }
 
-export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }: OrderDialogProps) {
+export function OrderDialog({ designer = null, onCustomize, t, dialogRef, product, ribbon, openKey, onClose }: OrderDialogProps) {
   const f = t.form
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
@@ -95,6 +106,11 @@ export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }:
       return
     }
 
+    if (designer) {
+      openWhatsApp(whatsappUrl(designer.buildMessage({ name, date, method, address: method === 'delivery' ? address : '' })))
+      return
+    }
+
     const message = buildOrderMessage({
       name,
       date,
@@ -118,7 +134,7 @@ export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }:
     }}>
       <div className="sheet" ref={sheetRef} tabIndex={-1}>
       <div className="dialog-head">
-        <h2>{product ? f.titleProduct : f.titleCustom}</h2>
+        <h2>{designer ? designer.title : product ? f.titleProduct : f.titleCustom}</h2>
         <button type="button" className="icon-button" onClick={() => dialogRef.current?.close()} aria-label={f.close}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -130,6 +146,24 @@ export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }:
         <p className="dialog-product">
           {t.names[product.id]} <Price price={product.price} t={t} />
         </p>
+      )}
+
+      {product && onCustomize && (
+        <button type="button" className="button small customize" onClick={() => onCustomize(product.id)}>
+          {t.custom.designProduct}
+        </button>
+      )}
+
+      {designer && (
+        <div className="design-summary">
+          <p>{designer.summary}</p>
+          {designer.price !== undefined && (
+            <p className="dialog-product">
+              {designer.priceLabel} <Price price={designer.price} t={t} />
+            </p>
+          )}
+          <p className="note">{designer.priceNote}</p>
+        </div>
       )}
 
       {product?.cat.includes('uang') && <p className="note">{t.bouquets.cashNote}</p>}
@@ -213,6 +247,7 @@ export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }:
           </div>
         )}
 
+        {!designer && (
         <details className="more">
           <summary>{f.more}</summary>
           <div className="more-fields">
@@ -246,12 +281,13 @@ export function OrderDialog({ t, dialogRef, product, ribbon, openKey, onClose }:
             </div>
           </div>
         </details>
+        )}
 
         <div className="submit-bar">
           <button type="submit" className="button primary full">{f.submit}</button>
         </div>
         <div className="dialog-actions">
-          <button type="button" className="button full" onClick={handleQuick}>{f.quick}</button>
+          {!designer && <button type="button" className="button full" onClick={handleQuick}>{f.quick}</button>}
           <p className="privacy">{f.privacy}</p>
           {f.messageNote && <p className="privacy">{f.messageNote}</p>}
           {blockedUrl && (

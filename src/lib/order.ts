@@ -6,7 +6,7 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/maiive.florist'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 
 // Her message format. It stays Indonesian on every page language.
-const o = {
+export const ORDER_LABELS = {
   greeting: 'Halo Maiivé Florist, saya mau pesan:',
   header: 'Format order',
   customer: 'cust',
@@ -21,6 +21,8 @@ const o = {
   ribbon: 'Teks pita',
   note: 'Catatan',
 }
+
+const o = ORDER_LABELS
 
 const MONTHS = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',

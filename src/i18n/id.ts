@@ -57,6 +57,8 @@ export const id = {
     heading: 'Buket custom',
     text: 'Belum ketemu yang pas? Ceritakan buket yang kamu bayangkan. Konsultasi gratis, dan belum menerima pesanan dadakan.',
     button: 'Pesan buket custom',
+    design: 'Desain buket 3D',
+    designProduct: 'Ubah desain ini di 3D',
   },
   how: {
     heading: 'Cara pesan',
