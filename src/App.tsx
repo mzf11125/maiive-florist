@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { CardPhoto } from './components/CardPhoto'
 import { Price } from './components/Price'
-import { OrderDialog } from './components/OrderDialog'
+import { OrderDialog, type DesignerOrderPayload } from './components/OrderDialog'
 import { Wrap } from './components/Wrap'
 import type { Content } from './i18n/id'
 import { heroProduct, products, type Product } from './data/products'
 import { catalogSearch, filterProducts, FILTER_IDS, readCatalogState, sortProductsByPrice, type FilterId, type SortId } from './lib/catalogue'
 import { formatUsd } from './lib/usd'
 import { CATALOGUE_URL, consultationMessage, formatPrice, INSTAGRAM_URL, WHATSAPP_URL, whatsappUrl } from './lib/order'
+
+const Designer = lazy(() => import('./components/Designer').then((m) => ({ default: m.Designer })))
 
 export function App({ t }: { t: Content }) {
   const [filter, setFilter] = useState<FilterId>('semua')
@@ -24,6 +26,51 @@ export function App({ t }: { t: Content }) {
   const [moreFilters, setMoreFilters] = useState(false)
   const triggerRef = useRef<HTMLElement | null>(null)
 
+  // The 3D designer is opened by the address (#desain=), read after mount only.
+  const [designerOpen, setDesignerOpen] = useState(false)
+  const [designerOrder, setDesignerOrder] = useState<DesignerOrderPayload | null>(null)
+  const designerRef = useRef<HTMLDialogElement>(null)
+  const designerTriggerRef = useRef<HTMLElement | null>(null)
+
+  // The designer has one history entry of its own, so the Back button closes it.
+  useEffect(() => {
+    const { pathname, search, hash } = window.location
+    if (hash.startsWith('#desain=')) {
+      // A shared link: put the plain page underneath, so closing stays on the site.
+      if (!window.history.state?.designer) {
+        window.history.replaceState(null, '', `${pathname}${search}`)
+        window.history.pushState({ designer: true }, '', `${pathname}${search}${hash}`)
+      }
+      setDesignerOpen(true)
+    }
+    const onHistory = () => {
+      const open = window.location.hash.startsWith('#desain=')
+      setDesignerOpen(open)
+      if (!open && designerRef.current) {
+        dialogRef.current?.close()
+        designerTriggerRef.current?.focus({ preventScroll: true })
+      }
+    }
+    window.addEventListener('popstate', onHistory)
+    return () => window.removeEventListener('popstate', onHistory)
+  }, [])
+
+  function openDesigner(start: string, trigger: HTMLElement | null) {
+    designerTriggerRef.current = trigger
+    window.history.pushState({ designer: true }, '', `${window.location.pathname}${window.location.search}#desain=s=${start}`)
+    setDesignerOpen(true)
+  }
+
+  function closeDesigner() {
+    setDesignerOpen(false)
+    // Take our own entry off again. After the Back button it is already gone.
+    if (window.history.state?.designer) window.history.back()
+    else if (window.location.hash.startsWith('#desain=')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+    designerTriggerRef.current?.focus({ preventScroll: true })
+  }
+
   useEffect(() => {
     const state = readCatalogState(window.location.search)
     setFilter(state.filter)
@@ -35,7 +82,7 @@ export function App({ t }: { t: Content }) {
     if (!ready) return
     const next = `${window.location.pathname}${catalogSearch(filter, sort)}`
     if (`${window.location.pathname}${window.location.search}` !== next) {
-      window.history.replaceState(null, '', next + window.location.hash)
+      window.history.replaceState(window.history.state, '', next + window.location.hash)
     }
   }, [ready, filter, sort])
 
@@ -66,6 +113,7 @@ export function App({ t }: { t: Content }) {
 
   function openOrder(product: Product | null, trigger: HTMLElement) {
     triggerRef.current = trigger
+    setDesignerOrder(null)
     setSelectedProduct(product)
     setOpenKey((k) => k + 1)
     setDialogOpen(true)
@@ -75,6 +123,11 @@ export function App({ t }: { t: Content }) {
   function handleDialogClose() {
     setDialogOpen(false)
     triggerRef.current?.focus()
+  }
+
+  function handleDesignerOrder(payload: DesignerOrderPayload, trigger: HTMLElement) {
+    openOrder(null, trigger)
+    setDesignerOrder(payload)
   }
 
   const filtered = filterProducts(products, filter)
@@ -148,6 +201,9 @@ export function App({ t }: { t: Content }) {
             <h2 id="buket-heading">{t.bouquets.heading}</h2>
             <p className="intro">{t.bouquets.intro}</p>
             {t.bouquets.usdNote && <p className="note">{t.bouquets.usdNote}</p>}
+            <button type="button" className="button design-open" onClick={(e) => openDesigner('awal', e.currentTarget)}>
+              {t.custom.design}
+            </button>
             <div className="controls">
               <div ref={filtersRef} className={moreFilters ? 'filters more-right' : 'filters'} role="group" aria-label={t.bouquets.filtersAria}>
                 {FILTER_IDS.map((id) => (
@@ -214,9 +270,14 @@ export function App({ t }: { t: Content }) {
               <h2 id="custom-heading">{t.custom.heading}</h2>
               <p>{t.custom.text}</p>
             </div>
-            <button type="button" className="button" onClick={(e) => openOrder(null, e.currentTarget)}>
-              {t.custom.button}
-            </button>
+            <div className="custom-actions">
+              <button type="button" className="button" onClick={(e) => openDesigner('awal', e.currentTarget)}>
+                {t.custom.design}
+              </button>
+              <button type="button" className="button" onClick={(e) => openOrder(null, e.currentTarget)}>
+                {t.custom.button}
+              </button>
+            </div>
           </div>
         </section>
 
@@ -268,7 +329,19 @@ export function App({ t }: { t: Content }) {
         </a>
       </div>
 
+      {designerOpen && (
+        <Suspense fallback={null}>
+          <Designer t={t} dialogRef={designerRef} onClose={closeDesigner} onOrder={handleDesignerOrder} />
+        </Suspense>
+      )}
+
       <OrderDialog
+        designer={designerOrder}
+        onCustomize={(id) => {
+          const trigger = triggerRef.current
+          dialogRef.current?.close()
+          openDesigner(id, trigger)
+        }}
         t={t}
         dialogRef={dialogRef}
         product={selectedProduct}

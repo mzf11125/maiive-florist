@@ -59,6 +59,8 @@ export const en: Content = {
     heading: 'Custom bouquet',
     text: 'Not quite what you had in mind? Describe the bouquet you imagine. Advice is free, and we do not take last minute orders.',
     button: 'Order a custom bouquet',
+    design: 'Design a bouquet in 3D',
+    designProduct: 'Customize this design in 3D',
   },
   how: {
     heading: 'How to order',

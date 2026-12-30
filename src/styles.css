@@ -468,3 +468,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* Ways into the 3D designer */
+.design-open { margin-top: 16px; }
+.custom-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.customize { margin-top: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:has(dialog:modal) { overflow: hidden; }
+.design-summary { margin-top: 8px; font-size: 0.875rem; color: var(--ink-soft); }
