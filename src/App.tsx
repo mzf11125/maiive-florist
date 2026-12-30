@@ -7,6 +7,7 @@ import type { Content } from './i18n/id'
 import { heroProduct, products, type Product } from './data/products'
 import { catalogSearch, filterProducts, FILTER_IDS, readCatalogState, sortProductsByPrice, type FilterId, type SortId } from './lib/catalogue'
 import { formatUsd } from './lib/usd'
+import { languageCookie } from './lib/langCookie'
 import { CATALOGUE_URL, consultationMessage, formatPrice, INSTAGRAM_URL, WHATSAPP_URL, whatsappUrl } from './lib/order'
 
 const Designer = lazy(() => import('./components/Designer').then((m) => ({ default: m.Designer })))
@@ -111,6 +112,11 @@ export function App({ t }: { t: Content }) {
     }
   }, [])
 
+  // Set the visitor's choice before the language link navigates, including keyboard and middle click.
+  function rememberLanguage() {
+    document.cookie = languageCookie(t.header.otherLang as 'en' | 'id', window.location.protocol === 'https:')
+  }
+
   function openOrder(product: Product | null, trigger: HTMLElement) {
     triggerRef.current = trigger
     setDesignerOrder(null)
@@ -147,6 +153,8 @@ export function App({ t }: { t: Content }) {
               hrefLang={t.header.otherLang}
               lang={t.header.otherLang}
               aria-label={t.header.otherAria}
+              onClick={rememberLanguage}
+              onAuxClick={(e) => { if (e.button === 1) rememberLanguage() }}
             >
               {t.header.otherLabel}
             </a>
