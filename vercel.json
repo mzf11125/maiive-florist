@@ -1,4 +1,13 @@
 {
   "framework": "vite",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "ID" }],
+      "missing": [{ "type": "cookie", "key": "lang", "value": "en" }],
+      "destination": "/id/",
+      "permanent": false
+    }
+  ]
 }
