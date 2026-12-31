@@ -76,7 +76,7 @@ export const en: Content = {
       'Living abroad? Order for someone in Kabupaten Tangerang, Indonesia. We will confirm how to pay on WhatsApp.',
   },
   footer: {
-    areasHeading: 'Area',
+    areasHeading: 'Location',
     areas: 'Puri Permai 1 Tigaraksa, Kabupaten Tangerang, Indonesia',
     packing: 'Bouquets are packed with extra care for delivery.',
     whatsapp: 'WhatsApp',

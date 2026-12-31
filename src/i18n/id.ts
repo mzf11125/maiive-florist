@@ -73,7 +73,7 @@ export const id = {
     abroad: '',
   },
   footer: {
-    areasHeading: 'Area',
+    areasHeading: 'Lokasi',
     areas: 'Puri Permai 1 Tigaraksa, Kabupaten Tangerang, Indonesia',
     packing: 'Buket dikemas khusus untuk pengiriman.',
     whatsapp: 'WhatsApp',

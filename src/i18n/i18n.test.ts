@@ -73,9 +73,10 @@ describe('languages', () => {
     expect(en.footer.areas).toBe(location)
     expect(id.seo.description).toContain(location)
     expect(en.seo.description).toContain(location)
-    expect(en.how.abroad).toContain(location)
+    expect(en.how.abroad).toContain('someone in Kabupaten Tangerang, Indonesia')
     for (const t of [en, id]) {
-      expect(structuredData(t)['@graph'][0].areaServed).toEqual([location])
+      expect(structuredData(t)['@graph'][0].address).toBe(location)
+      expect(structuredData(t)['@graph'][0].areaServed).toEqual(['Kabupaten Tangerang, Indonesia'])
       expect(structuredData(t)['@graph'][0].sameAs).toEqual([
         'https://wa.me/6281284294145',
         'https://www.instagram.com/maiive.florist',
