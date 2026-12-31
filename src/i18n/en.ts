@@ -73,7 +73,7 @@ export const en: Content = {
     infoTitle: 'Order information',
     notice: 'Please order well in advance. Maiivé Florist does not take last minute or same-day orders.',
     abroad:
-      'Living abroad? Order for someone in Puri Permai 1 Tigaraksa, Kabupaten Tangerang, Indonesia. We will confirm how to pay on WhatsApp.',
+      'Living abroad? Order for someone in Kabupaten Tangerang, Indonesia. We will confirm how to pay on WhatsApp.',
   },
   footer: {
     areasHeading: 'Area',
