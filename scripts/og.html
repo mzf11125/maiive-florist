@@ -2,37 +2,23 @@
 <meta charset="utf-8" />
 <style>
   /* Source of public/og.webp and public/og-id.webp. Render with: pnpm og */
-  @font-face { font-family: Script; src: url('../node_modules/@fontsource/windsong/files/windsong-latin-400-normal.woff2'); }
   @font-face { font-family: MaiiveSerif; src: url('../node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-500-normal.woff2'); }
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FBF6F1; }
-  img { display: block; width: 285px; height: 315px; object-fit: cover; }
-  .side { position: absolute; top: 0; width: 285px; }
-  .left { left: 0; }
-  .right { right: 0; }
-  .side img + img { border-top: 2px solid #C39A54; height: 313px; }
-  .card { position: absolute; left: 285px; top: 0; width: 630px; height: 630px; display: flex; flex-direction: column; align-items: center; }
-  .card::before {
-    content: ''; position: absolute; inset: 14px; border: 2px solid #C39A54;
-    background: linear-gradient(225deg, #C39A54 0 37px, transparent 37px) border-box;
-    clip-path: polygon(0 0, calc(100% - 50px) 0, 100% 50px, 100% 100%, 0 100%);
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #1C1718; }
+  .bg { position: absolute; inset: 0; width: 1200px; height: 630px; object-fit: cover; object-position: 50% 48%; }
+  .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 82% at 50% 50%, rgba(28, 23, 24, 0.62) 0 55%, rgba(28, 23, 24, 0.08) 100%); }
+  .frame {
+    position: absolute; inset: 22px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    border: 2px solid #C39A54; color: #FBF6F1;
   }
-  .brand { margin: 22px 0 0; font: 128px/1.2 Script; color: #96543C; white-space: nowrap; }
-  .photo { width: 340px; height: 340px; margin-top: 4px; border: 3px solid #1C1718; outline: 2px solid #C39A54; outline-offset: 6px; }
-  .line { margin: 26px 0 0; font: 48px/1.2 MaiiveSerif; letter-spacing: -0.02em; color: #3A2620; white-space: nowrap; }
+  .brand { margin: 0; font: 84px/1.15 MaiiveSerif; letter-spacing: -0.02em; }
+  .rule { width: 180px; height: 1px; margin: 20px 0; background: #C39A54; }
+  .line { margin: 0; font: 46px/1.2 MaiiveSerif; letter-spacing: -0.02em; }
 </style>
-<div class="side left">
-  <img src="../public/buket/birthday-mauve.webp" alt="" />
-  <img src="../public/buket/satin-uang-7.webp" alt="" />
+<img class="bg" src="../public/hero.webp" alt="" />
+<div class="shade"></div>
+<div class="frame">
+  <p class="brand">Maiivé Florist</p>
+  <div class="rule"></div>
+  <p class="line" id="line">Every Gift Has a Story to Tell.</p>
 </div>
-<div class="side right">
-  <img src="../public/buket/engagement-ungu.webp" alt="" />
-  <img src="../public/buket/gift-biru.webp" alt="" />
-</div>
-<div class="card">
-  <p class="brand">Maiivé</p>
-  <img class="photo" src="../public/hero-roses.webp" alt="" />
-  <p class="line" id="line">Handmade satin bouquets</p>
-</div>
-<script>
-  if (location.hash === '#id') document.getElementById('line').textContent = 'Buket satin buatan tangan'
-</script>

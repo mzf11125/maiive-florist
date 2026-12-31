@@ -1,14 +1,18 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { CardPhoto } from './components/CardPhoto'
 import { Price } from './components/Price'
+import { CustomDialog } from './components/CustomDialog'
 import { OrderDialog, type DesignerOrderPayload } from './components/OrderDialog'
-import { Wrap } from './components/Wrap'
 import type { Content } from './i18n/id'
-import { heroProduct, products, type Product } from './data/products'
+import { products, type Product } from './data/products'
+import { HERO_DESKTOP, HERO_PHONE } from './config/hero'
 import { catalogSearch, filterProducts, FILTER_IDS, readCatalogState, sortProductsByPrice, type FilterId, type SortId } from './lib/catalogue'
 import { formatUsd } from './lib/usd'
 import { languageCookie } from './lib/langCookie'
-import { CATALOGUE_URL, consultationMessage, formatPrice, INSTAGRAM_URL, WHATSAPP_URL, whatsappUrl } from './lib/order'
+import {
+  CANVA_URL, CATALOGUE_URL, consultationMessage, formatPrice, INSTAGRAM_URL,
+  TIKTOK_URL, WHATSAPP_URL, whatsappUrl,
+} from './lib/order'
 
 const Designer = lazy(() => import('./components/Designer').then((m) => ({ default: m.Designer })))
 
@@ -17,15 +21,19 @@ export function App({ t }: { t: Content }) {
   const [sort, setSort] = useState<SortId>('catalog')
   // The URL is read after mount, so the prerendered page and the first client render match.
   const [ready, setReady] = useState(false)
-  const [ribbon, setRibbon] = useState('')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [openKey, setOpenKey] = useState(0)
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   const dialogRef = useRef<HTMLDialogElement>(null)
   const filtersRef = useRef<HTMLDivElement>(null)
   const [moreFilters, setMoreFilters] = useState(false)
   const triggerRef = useRef<HTMLElement | null>(null)
+
+  const customRef = useRef<HTMLDialogElement>(null)
+  const customTriggerRef = useRef<HTMLElement | null>(null)
+  const [customKey, setCustomKey] = useState(0)
 
   // The 3D designer is opened by the address (#desain=), read after mount only.
   const [designerOpen, setDesignerOpen] = useState(false)
@@ -72,11 +80,18 @@ export function App({ t }: { t: Content }) {
     designerTriggerRef.current?.focus({ preventScroll: true })
   }
 
+  function openCustomForm(trigger: HTMLElement | null) {
+    customTriggerRef.current = trigger
+    setCustomKey((k) => k + 1)
+    customRef.current?.showModal()
+  }
+
   useEffect(() => {
     const state = readCatalogState(window.location.search)
     setFilter(state.filter)
     setSort(state.sort)
     setReady(true)
+    if (state.filter === 'custom') openCustomForm(null)
   }, [])
 
   useEffect(() => {
@@ -92,9 +107,22 @@ export function App({ t }: { t: Content }) {
       const state = readCatalogState(window.location.search)
       setFilter(state.filter)
       setSort(state.sort)
+      if (state.filter === 'custom') {
+        if (!customRef.current?.open) openCustomForm(null)
+      } else if (customRef.current?.open) {
+        customRef.current.close()
+      }
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  // Solid header after scrolling, transparent over the hero photo at the top.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
   }, [])
 
   // Fade the right edge of the filter row while more chips are off screen.
@@ -131,9 +159,19 @@ export function App({ t }: { t: Content }) {
     triggerRef.current?.focus()
   }
 
+  function handleCustomClose() {
+    if (readCatalogState(window.location.search).filter === 'custom') setFilter('semua')
+    customTriggerRef.current?.focus({ preventScroll: true })
+  }
+
   function handleDesignerOrder(payload: DesignerOrderPayload, trigger: HTMLElement) {
     openOrder(null, trigger)
     setDesignerOrder(payload)
+  }
+
+  function handleFilter(id: FilterId, trigger: HTMLElement) {
+    setFilter(id)
+    if (id === 'custom') openCustomForm(trigger)
   }
 
   const filtered = filterProducts(products, filter)
@@ -141,7 +179,7 @@ export function App({ t }: { t: Content }) {
 
   return (
     <div id="top">
-      <header className="header">
+      <header className={scrolled ? 'header solid' : 'header'}>
         <div className="wrap-inner header-inner">
           <a className="logo" href="#top" aria-label={t.header.homeAria}>Maiivé</a>
           <nav className="nav" aria-label={t.header.navAria}>
@@ -165,42 +203,23 @@ export function App({ t }: { t: Content }) {
 
       <main>
         <section className="hero" aria-labelledby="hero-heading">
+          <picture className="hero-photo">
+            <source media="(max-width: 700px)" srcSet={HERO_PHONE} />
+            <img src={HERO_DESKTOP} alt="" fetchPriority="high" />
+          </picture>
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="wrap-inner hero-inner">
-            <div className="hero-left">
-              <div className="hero-copy">
-                <h1 id="hero-heading">{t.hero.heading}</h1>
-                <p className="tagline">{t.tagline}</p>
-                <p className="hero-sentence">{t.hero.sentence}</p>
-                <div className="hero-actions">
-                  <a className="button primary" href="#buket">{t.hero.primary}</a>
-                  <a className="link" href={whatsappUrl(consultationMessage(t.messagePrefix))} target="_blank" rel="noopener noreferrer">
-                    {t.hero.secondary}
-                  </a>
-                </div>
-              </div>
-              <div className="ribbon-input">
-                <label htmlFor="ribbon-text">{t.hero.ribbonLabel}</label>
-                <span className="ribbon-field">
-                <input
-                  id="ribbon-text"
-                  type="text"
-                  maxLength={24}
-                  placeholder={t.hero.ribbonDefault}
-                  value={ribbon}
-                  onChange={(e) => setRibbon(e.target.value)}
-                  aria-label={t.hero.ribbonAria}
-                />
-                </span>
-              </div>
+            <p className="hero-eyebrow">{t.hero.eyebrow}</p>
+            <h1 id="hero-heading">{t.hero.heading}</h1>
+            <p className="hero-second">{t.hero.secondLine}</p>
+            <p className="hero-sentence">{t.hero.sentence}</p>
+            <div className="hero-actions">
+              <a className="button primary" href="#buket">{t.hero.primary}</a>
+              <button type="button" className="button hero-outline" onClick={(e) => openCustomForm(e.currentTarget)}>
+                {t.hero.secondary}
+              </button>
             </div>
-            <div className="hero-art">
-              <Wrap
-                photo="/hero-roses.webp"
-                alt={t.names[heroProduct.id]}
-                ribbonText={ribbon}
-                sampleText={t.hero.ribbonDefault}
-              />
-            </div>
+            <p className="hero-closing">{t.hero.closing}</p>
           </div>
         </section>
 
@@ -220,7 +239,7 @@ export function App({ t }: { t: Content }) {
                     type="button"
                     className={filter === id ? 'filter active' : 'filter'}
                     aria-pressed={filter === id}
-                    onClick={() => setFilter(id)}
+                    onClick={(e) => handleFilter(id, e.currentTarget)}
                     onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })}
                   >
                     {t.bouquets.filters[id]}
@@ -282,7 +301,7 @@ export function App({ t }: { t: Content }) {
               <button type="button" className="button" onClick={(e) => openDesigner('awal', e.currentTarget)}>
                 {t.custom.design}
               </button>
-              <button type="button" className="button" onClick={(e) => openOrder(null, e.currentTarget)}>
+              <button type="button" className="button" onClick={(e) => openCustomForm(e.currentTarget)}>
                 {t.custom.button}
               </button>
             </div>
@@ -295,12 +314,18 @@ export function App({ t }: { t: Content }) {
             <ol className="steps">
               {t.how.steps.map((step, index) => (
                 <li key={index}>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <span className="step-num" aria-hidden="true">{step.num}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-            <p className="notice">{t.how.notice}</p>
+            <div className="order-info">
+              <h3>{t.how.infoTitle}</h3>
+              <p className="notice">{t.how.notice}</p>
+            </div>
             {t.how.abroad && (
               <p className="abroad">
                 <a href={whatsappUrl(consultationMessage(t.messagePrefix))} target="_blank" rel="noopener noreferrer">
@@ -323,11 +348,10 @@ export function App({ t }: { t: Content }) {
           <nav className="footer-links" aria-label={t.footer.linksAria}>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.footer.whatsapp}</a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{t.footer.instagram}</a>
+            <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">{t.footer.tiktok}</a>
+            <a href={CANVA_URL} target="_blank" rel="noopener noreferrer">{t.footer.canva}</a>
             <a href={CATALOGUE_URL} target="_blank" rel="noopener noreferrer">{t.footer.catalogue}</a>
           </nav>
-        </div>
-        <div className="wrap-inner footer-bottom">
-          <p>{t.footer.credit}</p>
         </div>
       </footer>
 
@@ -343,6 +367,8 @@ export function App({ t }: { t: Content }) {
         </Suspense>
       )}
 
+      <CustomDialog t={t} dialogRef={customRef} openKey={customKey} onClose={handleCustomClose} />
+
       <OrderDialog
         designer={designerOrder}
         onCustomize={(id) => {
@@ -353,7 +379,6 @@ export function App({ t }: { t: Content }) {
         t={t}
         dialogRef={dialogRef}
         product={selectedProduct}
-        ribbon={ribbon}
         openKey={openKey}
         onClose={handleDialogClose}
       />

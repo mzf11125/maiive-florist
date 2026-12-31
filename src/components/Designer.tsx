@@ -300,7 +300,7 @@ export function Designer({ t, dialogRef, onClose, onOrder }: DesignerProps) {
             />
             {(loading || fallback) && (
               <div className="designer-drawing">
-                <img src={baseProduct?.photo ?? '/hero-roses.webp'} alt={baseProduct ? t.names[baseProduct.id] : ''} />
+                <img src={baseProduct?.photo ?? '/hero.webp'} alt={baseProduct ? t.names[baseProduct.id] : ''} />
                 <p className={fallback ? 'designer-loading designer-fallback' : 'designer-loading'} role="status">
                   {fallback ? d.webglFallback : d.loading}
                 </p>

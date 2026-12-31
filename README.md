@@ -29,6 +29,12 @@ pnpm lint
 
 Edit `price` for that item in `src/data/catalogue.json`. Prices are whole rupiah and are formatted automatically.
 
+## Hero photos and custom gifts
+
+The hero photos from the owner live in `public/`: `/hero.webp` for desktop and `/hero-phone.webp` for phones. Their paths are set in `src/config/hero.ts`, and `index.html` and `id/index.html` preload the one matching the screen width.
+
+The custom gift form lives in `src/components/CustomDialog.tsx`. It opens from the hero button, the custom section, the "Custom gift" filter (also via `?cat=custom`), and its own WhatsApp labels are in `src/lib/order.ts`. The ribbon text field stays in both order forms. The footer and structured data list the shop at Puri Permai 1 Tigaraksa, Kabupaten Tangerang, Indonesia, with WhatsApp, Instagram, TikTok, Canva catalogue and WhatsApp catalogue links.
+
 Page text lives in `src/i18n/`. The WhatsApp message labels and number are in `src/lib/order.ts`. Page titles and structured data are built in `src/seo.ts`.
 
 The dollar estimate on the English page uses one rate in `src/lib/usd.ts`.

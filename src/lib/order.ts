@@ -3,7 +3,10 @@ import type { Product } from '../data/products'
 export const WHATSAPP_NUMBER = '6281284294145'
 export const CATALOGUE_URL = `https://wa.me/c/${WHATSAPP_NUMBER}`
 export const INSTAGRAM_URL = 'https://www.instagram.com/maiive.florist'
+export const TIKTOK_URL = 'https://www.tiktok.com/@maiive.florist'
+export const CANVA_URL = 'https://maiiveflorist.my.canva.site'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
+export const LOCATION = 'Puri Permai 1 Tigaraksa, Kabupaten Tangerang, Indonesia'
 
 // Her message format. It stays Indonesian on every page language.
 export const ORDER_LABELS = {
@@ -110,6 +113,82 @@ export function buildOrderMessage(input: OrderInput): string {
   }
 
   return lines.join('\n')
+}
+
+// Her custom gift format. Labels and order are exact, and always Indonesian.
+export const CUSTOM_GREETING = 'Halo Maiivé Florist, saya mau pesan buket custom:'
+
+export const CUSTOM_LABELS = {
+  customer: 'Nama Customer',
+  type: 'Jenis buket satin',
+  color: 'Warna buket',
+  stems: 'Jumlah tangkai bunga satin',
+  accessories: 'Aksesoris',
+  address: 'Alamat penerima',
+  date: 'Pengambilan tanggal',
+  method: 'Delivery/Diambil',
+  time: 'Jam Pengambilan',
+  recipient: 'Nomor Penerima Buket',
+  ribbon: 'Teks pita',
+  note: 'Catatan',
+} as const
+
+export type CustomOrderInput = {
+  prefix?: string
+  name: string
+  type: string
+  color?: string
+  stems?: string
+  accessories?: string
+  address?: string
+  date: string
+  method: 'pickup' | 'delivery'
+  time?: string
+  recipient?: string
+  ribbon?: string
+  note?: string
+}
+
+const c = CUSTOM_LABELS
+
+export function buildCustomMessage(input: CustomOrderInput): string {
+  const lines = [
+    ...(input.prefix ? [input.prefix] : []),
+    CUSTOM_GREETING,
+    `${c.customer} : ${clean(input.name)}`,
+    `${c.type} : ${clean(input.type)}`,
+  ]
+
+  const optionals: Array<[string, string | undefined]> = [
+    [c.color, input.color],
+    [c.stems, input.stems],
+    [c.accessories, input.accessories],
+    [c.address, input.address],
+  ]
+  for (const [label, value] of optionals) {
+    const text = clean(value)
+    if (text) lines.push(`${label} : ${text}`)
+  }
+
+  lines.push(`${c.date} : ${formatOrderDate(input.date)}`)
+  lines.push(`${c.method} : ${input.method === 'delivery' ? 'Delivery' : 'Diambil'}`)
+
+  const trailing: Array<[string, string | undefined]> = [
+    [c.time, input.time],
+    [c.recipient, input.recipient],
+    [c.ribbon, input.ribbon],
+    [c.note, input.note],
+  ]
+  for (const [label, value] of trailing) {
+    const text = clean(value)
+    if (text) lines.push(`${label} : ${text}`)
+  }
+
+  return lines.join('\n')
+}
+
+export function quickCustomMessage(prefix = ''): string {
+  return [prefix, CUSTOM_GREETING].filter(Boolean).join('\n')
 }
 
 export function consultationMessage(prefix = ''): string {

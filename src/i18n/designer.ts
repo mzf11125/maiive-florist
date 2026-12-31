@@ -94,7 +94,7 @@ const messageLabels: DesignerCopy['messageLabels'] = {
   },
   extras: {
     'babys-breath': "Baby's breath",
-    'kupu-kupu': 'kupu kupu',
+    'kupu-kupu': 'Kupu-kupu',
     'uang-asli': 'uang asli',
     boneka: 'boneka',
     'mahkota-kecil': 'mahkota kecil',
@@ -270,7 +270,7 @@ export const designerContent: Record<Language, DesignerCopy> = {
       },
       extras: {
         'babys-breath': "Baby's breath",
-        'kupu-kupu': 'Kupu kupu',
+        'kupu-kupu': 'Kupu-kupu',
         'uang-asli': 'Uang asli',
         boneka: 'Boneka',
         'mahkota-kecil': 'Mahkota kecil',
