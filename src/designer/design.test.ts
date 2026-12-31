@@ -36,7 +36,7 @@ describe('designer content', () => {
     expect(designerCopy('id').title).toBe('Rancang buketmu')
   })
 
-  it('uses no dash or semicolon characters in visible strings', () => {
+  it('uses no punctuation dashes or semicolons in visible strings', () => {
     for (const copy of [designerContent.en, designerContent.id]) {
       const strings: string[] = []
       const collect = (value: unknown) => {
@@ -45,9 +45,10 @@ describe('designer content', () => {
       }
       collect(copy)
       for (const s of strings) {
-        expect(s).not.toMatch(/[-–—;]/)
+        expect(s).not.toMatch(/(?<!\w)-|-(?!\w)|[–—;]/)
       }
     }
+    expect(designerContent.id.options.extras['kupu-kupu']).toBe('Kupu-kupu')
   })
 })
 

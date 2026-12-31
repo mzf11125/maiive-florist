@@ -1,6 +1,6 @@
 import type { Category, Product } from '../data/products'
 
-export const FILTER_IDS = ['semua', 'wisuda', 'ulang-tahun', 'engagement', 'uang', 'boneka', 'hadiah'] as const
+export const FILTER_IDS = ['semua', 'wisuda', 'ulang-tahun', 'engagement', 'uang', 'boneka', 'hadiah', 'custom'] as const
 export type FilterId = (typeof FILTER_IDS)[number]
 export type SortId = 'catalog' | 'price'
 
@@ -9,7 +9,8 @@ export function isFilterId(value: string | null): value is FilterId {
 }
 
 export function filterProducts(items: Product[], filter: FilterId): Product[] {
-  if (filter === 'semua') return items
+  // Custom gift opens its own form over the full collection, never an empty grid.
+  if (filter === 'semua' || filter === 'custom') return items
   return items.filter((item) => (item.cat as string[]).includes(filter))
 }
 

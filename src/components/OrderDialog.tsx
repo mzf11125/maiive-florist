@@ -20,14 +20,13 @@ type OrderDialogProps = {
   t: Content
   dialogRef: RefObject<HTMLDialogElement | null>
   product: Product | null
-  ribbon: string
   openKey: number
   onClose: () => void
 }
 
 type Errors = { name?: string; date?: string; address?: string }
 
-export function OrderDialog({ designer = null, onCustomize, t, dialogRef, product, ribbon, openKey, onClose }: OrderDialogProps) {
+export function OrderDialog({ designer = null, onCustomize, t, dialogRef, product, openKey, onClose }: OrderDialogProps) {
   const f = t.form
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
@@ -37,7 +36,7 @@ export function OrderDialog({ designer = null, onCustomize, t, dialogRef, produc
   const [stems, setStems] = useState('')
   const [glitter, setGlitter] = useState('')
   const [accessories, setAccessories] = useState('')
-  const [ribbonText, setRibbonText] = useState(ribbon)
+  const [ribbonText, setRibbonText] = useState('')
   const [note, setNote] = useState('')
   const [errors, setErrors] = useState<Errors>({})
   const [blockedUrl, setBlockedUrl] = useState<string | null>(null)
@@ -61,12 +60,12 @@ export function OrderDialog({ designer = null, onCustomize, t, dialogRef, produc
     setStems('')
     setGlitter('')
     setAccessories('')
-    setRibbonText(ribbon)
+    setRibbonText('')
     setNote('')
     setErrors({})
     setBlockedUrl(null)
     sheetRef.current?.scrollTo(0, 0)
-  }, [openKey, ribbon])
+  }, [openKey])
 
   function openWhatsApp(url: string) {
     // With "noopener" in the features window.open always returns null, so cut the opener by hand.
@@ -134,7 +133,7 @@ export function OrderDialog({ designer = null, onCustomize, t, dialogRef, produc
     }}>
       <div className="sheet" ref={sheetRef} tabIndex={-1}>
       <div className="dialog-head">
-        <h2>{designer ? designer.title : product ? f.titleProduct : f.titleCustom}</h2>
+        <h2>{designer ? designer.title : f.titleProduct}</h2>
         <button type="button" className="icon-button" onClick={() => dialogRef.current?.close()} aria-label={f.close}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

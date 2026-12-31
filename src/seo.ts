@@ -1,6 +1,6 @@
 import type { Content } from './i18n/id'
 import { products } from './data/products'
-import { CATALOGUE_URL, INSTAGRAM_URL, WHATSAPP_NUMBER } from './lib/order'
+import { CANVA_URL, CATALOGUE_URL, INSTAGRAM_URL, LOCATION, TIKTOK_URL, WHATSAPP_NUMBER, WHATSAPP_URL } from './lib/order'
 
 export const SITE_URL = 'https://maiive-florist.vercel.app'
 
@@ -17,8 +17,8 @@ export function structuredData(t: Content) {
         image: `${SITE_URL}/${t.lang === 'en' ? 'og' : 'og-id'}.webp`,
         url,
         telephone: `+${WHATSAPP_NUMBER}`,
-        areaServed: ['Tigaraksa', 'Balaraja', 'Citra Raya', t.lang === 'en' ? 'Tangerang Regency' : 'Kab. Tangerang'],
-        sameAs: [INSTAGRAM_URL, CATALOGUE_URL],
+        areaServed: [LOCATION],
+        sameAs: [WHATSAPP_URL, INSTAGRAM_URL, TIKTOK_URL, CANVA_URL, CATALOGUE_URL],
         currenciesAccepted: 'IDR',
       },
       {
@@ -43,8 +43,8 @@ export function headTags(t: Content): string {
   const image = `${SITE_URL}/${t.lang === 'en' ? 'og' : 'og-id'}.webp`
   const alt =
     t.lang === 'en'
-      ? 'Maiivé Florist, red satin roses and bouquets from Tangerang'
-      : 'Maiivé Florist, buket mawar satin merah dari Tangerang'
+      ? 'Maiivé Florist, mauve satin roses with the words Every Gift Has a Story to Tell'
+      : 'Maiivé Florist, mawar satin mauve dengan tulisan Every Gift Has a Story to Tell'
   const title = escape(t.seo.title)
   const description = escape(t.seo.description)
   const meta = (key: string, name: string, value: string) => `<meta ${key}="${name}" content="${value}" />`

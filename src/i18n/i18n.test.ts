@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { products } from '../data/products'
@@ -60,5 +61,74 @@ describe('languages', () => {
       expect(head).toContain('og:image:alt')
     }
     expect(readFileSync(resolve('public/robots.txt'), 'utf8')).toContain(`${SITE_URL}/sitemap.xml`)
+  })
+
+  it('uses the one location everywhere and removes the old areas and credit', () => {
+    const location = 'Puri Permai 1 Tigaraksa, Kabupaten Tangerang, Indonesia'
+    const all = JSON.stringify({ en, id, structuredData: [structuredData(en), structuredData(id)] })
+    expect(all).not.toContain('Balaraja')
+    expect(all).not.toContain('Citra Raya')
+    expect(all).not.toContain('Created by her future husband')
+    expect(id.footer.areas).toBe(location)
+    expect(en.footer.areas).toBe(location)
+    expect(id.seo.description).toContain(location)
+    expect(en.seo.description).toContain(location)
+    expect(en.how.abroad).toContain(location)
+    for (const t of [en, id]) {
+      expect(structuredData(t)['@graph'][0].areaServed).toEqual([location])
+      expect(structuredData(t)['@graph'][0].sameAs).toEqual([
+        'https://wa.me/6281284294145',
+        'https://www.instagram.com/maiive.florist',
+        'https://www.tiktok.com/@maiive.florist',
+        'https://maiiveflorist.my.canva.site',
+        'https://wa.me/c/6281284294145',
+      ])
+      expect('credit' in t.footer).toBe(false)
+    }
+  })
+
+  it('keeps her exact Indonesian hero, custom and ordering texts', () => {
+    expect(id.hero.eyebrow).toBe('MAIIVÉ FLORIST · HANDCRAFTED WITH LOVE')
+    expect(en.hero.eyebrow).toBe('MAIIVÉ FLORIST · HANDCRAFTED WITH LOVE')
+    expect(en.bouquets.heading).toBe('Our Collections')
+    expect(en.header.navBuket).toBe('Collections')
+    expect(en.customForm.pickup).toBe('Pickup')
+    expect(id.hero.heading).toBe('Every Gift Has a Story to Tell.')
+    expect(id.hero.secondLine).toBe('Made with love, wrapped for your moments.')
+    expect(id.hero.sentence).toBe('Temukan hadiah spesial untuk setiap momen. Mulai dari buket bunga, buket uang, cokelat, hingga custom gift yang dibuat khusus untukmu.')
+    expect(id.hero.primary).toBe('Explore Collection')
+    expect(id.hero.secondary).toBe('Custom Your Gift')
+    expect(id.hero.closing).toBe('A little something, made specially for someone.')
+    expect(id.bouquets.heading).toBe('Our Collections')
+    expect(id.bouquets.filters.custom).toBe('Custom gift')
+    expect(id.custom.text).toBe('Belum menemukan buket yang sesuai dengan keinginanmu? Ceritakan konsep buket impianmu kepada kami. Konsultasi desain gratis untuk membantu mewujudkan hadiah yang spesial. Mohon lakukan pemesanan lebih awal karena kami belum menerima pesanan mendadak.')
+    expect(id.how.steps.map((s) => s.num)).toEqual(['01', '02', '03'])
+    expect(id.how.steps.map((s) => s.title)).toEqual(['Pilih Produk', 'Lengkapi Detail Pesanan', 'Konfirmasi melalui WhatsApp'])
+    expect(id.how.steps[0].text).toBe('Pilih produk favoritmu dari katalog atau ajukan desain custom sesuai keinginanmu.')
+    expect(id.how.steps[1].text).toBe('Isi format dengan benar, seperti nama, tanggal dibutuhkan, pilihan pengambilan atau pengiriman, dan lainnya.')
+    expect(id.how.steps[2].text).toBe('Detail pesanan akan tersusun otomatis di WhatsApp. Periksa kembali informasinya, lalu kirimkan kepada kami.')
+    expect(id.how.infoTitle).toBe('Informasi Pemesanan')
+    expect(id.how.notice).toBe('Mohon lakukan pemesanan jauh-jauh hari. Maiivé Florist belum menerima pesanan mendadak atau same-day order.')
+    expect(en.how.steps.map((s) => s.num)).toEqual(['01', '02', '03'])
+  })
+
+  it('spells Maiivé with an acute accent everywhere and never with a grave accent', () => {
+    const files: string[] = []
+    function walk(dir: string) {
+      for (const entry of readdirSync(dir)) {
+        const path = join(dir, entry)
+        if (statSync(path).isDirectory()) walk(path)
+        else files.push(path)
+      }
+    }
+    walk('src')
+    walk('scripts')
+    files.push('README.md', 'index.html', 'id/index.html', 'dist/index.html', 'dist/id/index.html')
+    for (const file of files) {
+      if (!existsSync(file)) continue
+      expect(readFileSync(file, 'utf8')).not.toContain('\u00e8')
+    }
+    expect(id.hero.eyebrow).toContain('MAIIVÉ')
+    expect(en.hero.eyebrow).toContain('MAIIVÉ')
   })
 })
